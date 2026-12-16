@@ -211,6 +211,12 @@ function renderProjects() {
       <h3>${escapeHtml(p.title)}</h3>
       <p>${escapeHtml(p.summary)}</p>
       <ul>${p.notes.map(n => `<li>${escapeHtml(n)}</li>`).join("")}</ul>
+      ${p.link ? `<a class="project-link" href="${escapeHtml(p.link)}" target="_blank" rel="noopener noreferrer">${escapeHtml(p.linkLabel ?? p.link)}
+        <svg class="project-link-icon" viewBox="0 0 16 16" aria-hidden="true">
+          <path d="M6.5 3H4a1.5 1.5 0 0 0-1.5 1.5v8A1.5 1.5 0 0 0 4 14h8a1.5 1.5 0 0 0 1.5-1.5V9.5" stroke-linecap="round"/>
+          <path d="M9.5 2h4.5v4.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <line x1="14" y1="2" x2="7.5" y2="8.5" stroke-linecap="round"/>
+        </svg></a>` : ""}
     </article>
   `).join("");
 }

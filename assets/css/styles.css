@@ -459,6 +459,9 @@ button:focus-visible {
 /* Fixed 2x2 for the 4 project cards */
 .cards-grid { grid-template-columns: repeat(2, 1fr); }
 
+/* With an odd number of cards, let the last one span both columns */
+.cards-grid > .card:last-child:nth-child(odd) { grid-column: 1 / -1; }
+
 /* 4 skill cards in a row on desktop */
 .skills-grid { grid-template-columns: repeat(4, 1fr); }
 
@@ -467,6 +470,31 @@ button:focus-visible {
   display: block;
   margin-bottom: 12px;
   font-size: 0.95rem;
+}
+
+/* Outbound link inside a project card */
+.project-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: rgba(20, 20, 20, 0.35);
+}
+
+.project-link:hover { color: var(--text); }
+
+.project-link-icon {
+  width: 12px;
+  height: 12px;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  fill: none;
+  flex-shrink: 0;
 }
 
 .skill-pills {
