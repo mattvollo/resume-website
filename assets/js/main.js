@@ -210,7 +210,13 @@ function renderFooter() {
 /* ─── Scroll spy ─────────────────────────────────────────────────────────── */
 function setActiveNavLink(id) {
   document.querySelectorAll(".nav a[href^='#'], .nav-drawer a[href^='#']").forEach(a => {
-    a.classList.toggle("active", a.getAttribute("href") === `#${id}`);
+    const isActive = a.getAttribute("href") === `#${id}`;
+    a.classList.toggle("active", isActive);
+    if (isActive) {
+      a.setAttribute("aria-current", "true");
+    } else {
+      a.removeAttribute("aria-current");
+    }
   });
 }
 
