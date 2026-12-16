@@ -72,10 +72,16 @@ function renderNav() {
           <a href="#skills">Skills</a>
           <a href="#education">Education</a>
         </nav>
-        <button class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="mobile-nav" aria-label="Toggle menu">
-          <svg class="icon-open"  viewBox="0 0 18 18"><line x1="2" y1="4"  x2="16" y2="4" /><line x1="2" y1="9"  x2="16" y2="9" /><line x1="2" y1="14" x2="16" y2="14"/></svg>
-          <svg class="icon-close" viewBox="0 0 18 18"><line x1="3" y1="3"  x2="15" y2="15"/><line x1="15" y1="3" x2="3"  y2="15"/></svg>
-        </button>
+        <div class="header-actions">
+          <button class="theme-toggle" id="theme-toggle" aria-pressed="false" aria-label="Switch to dark mode" title="Switch to dark mode">
+            <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a7 7 0 1 0 10.5 10.5z"/></svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.4M12 19.6V22M2 12h2.4M19.6 12H22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7"/></svg>
+          </button>
+          <button class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="mobile-nav" aria-label="Toggle menu">
+            <svg class="icon-open"  viewBox="0 0 18 18"><line x1="2" y1="4"  x2="16" y2="4" /><line x1="2" y1="9"  x2="16" y2="9" /><line x1="2" y1="14" x2="16" y2="14"/></svg>
+            <svg class="icon-close" viewBox="0 0 18 18"><line x1="3" y1="3"  x2="15" y2="15"/><line x1="15" y1="3" x2="3"  y2="15"/></svg>
+          </button>
+        </div>
       </div>
       <nav class="nav-drawer" id="mobile-nav" aria-label="Mobile primary">
         <a href="#about">About</a>
@@ -171,6 +177,41 @@ function renderHero() {
     </section>
     <div id="copy-toast" class="copy-toast" role="status" aria-live="polite">Email copied!</div>
   `;
+}
+
+/* ─── Theme toggle (persisted, defaults to system preference) ────────────── */
+function setupThemeToggle() {
+  const btn = document.getElementById("theme-toggle");
+  if (!btn) return;
+
+  const root = document.documentElement;
+  const darkQuery = window.matchMedia("(prefers-color-scheme: dark)");
+
+  function sync() {
+    const dark = root.dataset.theme === "dark";
+    const label = dark ? "Switch to light mode" : "Switch to dark mode";
+    btn.setAttribute("aria-pressed", String(dark));
+    btn.setAttribute("aria-label", label);
+    btn.setAttribute("title", label);
+  }
+
+  btn.addEventListener("click", () => {
+    const next = root.dataset.theme === "dark" ? "light" : "dark";
+    root.dataset.theme = next;
+    try { localStorage.setItem("theme", next); } catch (e) { /* private mode etc. */ }
+    sync();
+  });
+
+  /* Follow OS theme changes only when the user has not chosen explicitly */
+  darkQuery.addEventListener("change", e => {
+    let stored = null;
+    try { stored = localStorage.getItem("theme"); } catch (err) { /* ignore */ }
+    if (stored === "light" || stored === "dark") return;
+    root.dataset.theme = e.matches ? "dark" : "light";
+    sync();
+  });
+
+  sync();
 }
 
 /* ─── Mobile menu ────────────────────────────────────────────────────────── */
@@ -314,4 +355,5 @@ document.addEventListener("DOMContentLoaded", () => {
   setupScrollSpy();
   setupCopyEmail();
   setupScrollbar();
+  setupThemeToggle();
 });
