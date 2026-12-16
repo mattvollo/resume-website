@@ -19,12 +19,12 @@ html {
   scroll-behavior: smooth;
   background: var(--bg);
   scrollbar-width: thin;
-  scrollbar-color: rgba(20,20,20,0) transparent;
+  scrollbar-color: rgba(20,20,20,0.25) transparent;
   transition: scrollbar-color 0.6s ease;
 }
 
 html.is-scrolling {
-  scrollbar-color: rgba(20,20,20,0.2) transparent;
+  scrollbar-color: rgba(20,20,20,0.4) transparent;
   transition: scrollbar-color 0.1s ease;
 }
 
@@ -32,12 +32,12 @@ html.is-scrolling {
 ::-webkit-scrollbar { width: 5px; }
 ::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb {
-  background: rgba(20,20,20,0);
+  background: rgba(20,20,20,0.25);
   border-radius: 999px;
   transition: background 0.6s ease;
 }
 html.is-scrolling::-webkit-scrollbar-thumb {
-  background: rgba(20,20,20,0.2);
+  background: rgba(20,20,20,0.4);
   transition: background 0.1s ease;
 }
 
@@ -57,6 +57,13 @@ body {
 }
 
 a { color: inherit; text-decoration: none; }
+
+/* One consistent, high-contrast keyboard focus indicator everywhere */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid #141414;
+  outline-offset: 2px;
+}
 
 /* ─── Skip link ──────────────────────────────────────────────────────────── */
 .skip-link {
@@ -159,7 +166,6 @@ a { color: inherit; text-decoration: none; }
   padding: 7px 12px;
   border-radius: 999px;
   transition: background 0.18s ease, color 0.18s ease, transform 0.18s ease;
-  outline: none;
   white-space: nowrap;
 }
 
@@ -170,7 +176,6 @@ a { color: inherit; text-decoration: none; }
 }
 
 .nav a:focus-visible {
-  box-shadow: 0 0 0 3px rgba(20, 20, 20, 0.12);
   background: rgba(20, 20, 20, 0.06);
   color: var(--text);
 }
@@ -227,7 +232,6 @@ a { color: inherit; text-decoration: none; }
   padding: 10px 14px;
   border-radius: 14px;
   transition: background 0.15s ease, color 0.15s ease;
-  outline: none;
 }
 
 .nav-drawer a:hover,
@@ -344,11 +348,6 @@ a { color: inherit; text-decoration: none; }
   transform: translateY(-1px);
 }
 
-.pill-interactive:focus-visible {
-  outline: 2px solid rgba(20,20,20,0.3);
-  outline-offset: 2px;
-}
-
 .pill-interactive:active {
   transform: translateY(0);
 }
@@ -362,6 +361,13 @@ a { color: inherit; text-decoration: none; }
   fill: none;
   flex-shrink: 0;
   opacity: 0.6;
+}
+
+/* Fill-style icons (brand glyphs) inside pills */
+.pill-icon-fill {
+  stroke: none;
+  fill: var(--muted);
+  opacity: 0.85;
 }
 
 /* ─── Page shell ─────────────────────────────────────────────────────────── */
@@ -397,7 +403,7 @@ a { color: inherit; text-decoration: none; }
   margin: 0;
   text-transform: uppercase;
   letter-spacing: 0.14em;
-  font-size: 0.72rem;
+  font-size: 0.78rem;
   color: var(--muted);
   font-weight: 700;
 }
@@ -453,6 +459,9 @@ a { color: inherit; text-decoration: none; }
 /* Fixed 2x2 for the 4 project cards */
 .cards-grid { grid-template-columns: repeat(2, 1fr); }
 
+/* With an odd number of cards, let the last one span both columns */
+.cards-grid > .card:last-child:nth-child(odd) { grid-column: 1 / -1; }
+
 /* 4 skill cards in a row on desktop */
 .skills-grid { grid-template-columns: repeat(4, 1fr); }
 
@@ -461,6 +470,31 @@ a { color: inherit; text-decoration: none; }
   display: block;
   margin-bottom: 12px;
   font-size: 0.95rem;
+}
+
+/* Outbound link inside a project card */
+.project-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: rgba(20, 20, 20, 0.35);
+}
+
+.project-link:hover { color: var(--text); }
+
+.project-link-icon {
+  width: 12px;
+  height: 12px;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  fill: none;
+  flex-shrink: 0;
 }
 
 .skill-pills {
@@ -476,7 +510,7 @@ a { color: inherit; text-decoration: none; }
   background: rgba(20,20,20,0.04);
   border: 1px solid rgba(20,20,20,0.07);
   color: var(--muted);
-  font-size: 0.8rem;
+  font-size: 0.85rem;
   font-weight: 500;
   line-height: 1.5;
 }
@@ -499,7 +533,25 @@ a { color: inherit; text-decoration: none; }
   flex-wrap: wrap;
 }
 
+.footer-card a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: rgba(20, 20, 20, 0.3);
+}
+
 .footer-card a:hover { color: var(--text); }
+
+.footer-links {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.footer-copy {
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
 
 /* ─── Mobile ─────────────────────────────────────────────────────────────── */
 @media (max-width: 900px) {
@@ -532,5 +584,46 @@ a { color: inherit; text-decoration: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
   .nav a, .nav-drawer a, .pill-interactive { transition: none; transform: none; }
+}
+
+/* ─── Print ─────────────────────────────────────────────────────────────── */
+@media print {
+  @page { margin: 16mm; }
+
+  body {
+    background: #fff;
+    line-height: 1.45;
+  }
+
+  .skip-link,
+  .site-header,
+  .hero-meta,
+  .copy-toast,
+  .site-footer,
+  .menu-toggle,
+  .nav-drawer {
+    display: none !important;
+  }
+
+  .hero-section { margin-top: 0; }
+
+  .hero-card,
+  .card,
+  .job,
+  .education-item,
+  .section-body {
+    box-shadow: none;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    break-inside: avoid;
+  }
+
+  .hero-card::after,
+  .hero-card::before {
+    display: none;
+  }
+
+  a { text-decoration: none; }
 }

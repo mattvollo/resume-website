@@ -5,6 +5,8 @@ const experienceData = [
     location: "Denver, CO",
     dates: "December 2024 – Present",
     bullets: [
+      "Designed and delivered a multi-tenant Argo CD control plane for our Kubernetes-as-a-Service platform: per-tenant AppProjects with destination and namespace scoping, a tenant-facing get + sync viewer role, and onboarding through a Backstage scaffolder direct-push flow backed by control-plane root Applications.",
+      "Migrated production EKS worker capacity from Cluster Autoscaler and fixed m6i.xlarge node groups to Karpenter (c6i/m6i/r6i across 4/8/16 vCPU tiers) in isolated VPC mode, after fixing scale-from-zero for empty node groups and an autoscaler eviction RBAC gap.",
       "Migrated NGINX from individually managed EC2 instances to a Kubernetes deployment, consolidating configuration into a single GitLab source of truth and making changes globally atomic.",
       "Replaced manual mTLS certificate management for 400+ users with Authentik-based SSO, eliminating an operational bottleneck and aligning authentication with modern identity standards.",
       "Built a Python FastAPI backend secured with OAuth2 via Authentik, automating user lifecycle management and two-way active/inactive synchronization across Authentik, RocketChat, and GitLab.",
