@@ -4,32 +4,37 @@ Personal resume site. Built with vanilla HTML, CSS, and JavaScript
 
 ## Structure
 
-- `index.html` - page shell
-- `resume.html` - print-ready resume document (rendered from the same `data/` files)
+- `index.html` - the page. Content is static HTML; `assets/js/main.js` only wires interactions (theme toggle, mobile drawer, scroll spy, copy-email, scrollbar fade)
+- `resume.html` - print-ready resume document (rendered from the `data/` files)
 - `assets/css/styles.css` - all styling
 - `assets/css/resume.css` - resume document styling (letter size)
-- `assets/js/main.js` - rendering logic
+- `assets/js/main.js` - interaction logic only
 - `assets/js/resume.js` - resume document rendering
 - `assets/Matthew-Vollo-Resume.pdf` - downloadable resume PDF (generated, committed)
-- `data/site.js` - site copy and top-level metadata
+- `data/site.js` - site copy and top-level metadata (used by resume.html)
 - `data/experience.js` - work history
 - `data/projects.js` - project highlights
 - `data/skills.js` - skills blocks
 - `data/education.js` - education entry
-- `components/` - placeholder folder reserved for future HTML partials
-- `assets/img/` - favicon and images
+- `assets/fonts/` - self-hosted Inter and Newsreader subsets
+- `assets/img/` - favicon, `og-card.svg` (editable source for the social preview image), `og-card.png` (generated 1200x630 raster that `og:image` points to; social crawlers do not render SVG), and images
 - `favicon.ico` - root favicon (browser default request)
 
 ## Editing content
 
-For the easiest updates, edit only the files in `data/`.
+The site renders without JavaScript, so page content lives directly in `index.html`. Edit it by hand. The `data/` files are the source for `resume.html` only; keep both in sync when content changes (experience, projects, skills, contact details).
 
 ### Recommended workflow
 
-1. Update `data/experience.js` for job changes.
-2. Update `data/projects.js` for project highlights.
-3. Update `data/skills.js` for skill categories.
-4. Update `data/site.js` for header text, email, social links, or footer text.
+1. Update `index.html` for page content (also `data/experience.js`, `data/projects.js`, `data/skills.js`, and `data/site.js` for the resume document).
+2. Regenerate the resume PDF (below).
+3. Verify locally and regenerate screenshots if the layout changed.
+
+After editing `data/`, regenerate the resume PDF so the download stays in sync. After editing `assets/img/og-card.svg`, re-rasterize the PNG with any browser:
+
+```bash
+chromium --headless=new --window-size=1200,630 --screenshot=assets/img/og-card.png http://localhost:8000/assets/img/og-card.svg
+```
 
 After editing `data/`, regenerate the resume PDF so the download stays in sync:
 
