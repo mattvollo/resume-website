@@ -131,6 +131,7 @@ html.is-scrolling::-webkit-scrollbar-thumb {
 body {
   margin: 0;
   overscroll-behavior-y: none;
+  overflow-x: clip;
   font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   /* Noise texture layer — subtle grain so glassmorphic blur has something to refract */
   background:
@@ -658,7 +659,7 @@ button:focus-visible {
   .skills-grid { grid-template-columns: repeat(2, 1fr); }
 }
 
-@media (max-width: 720px) {
+@media (max-width: 900px) {
   .header-inner { padding: 10px 16px; gap: 12px; }
 
   /* Group the theme toggle and hamburger into one frosted capsule */
@@ -685,7 +686,9 @@ button:focus-visible {
   .nav { display: none; }
   .menu-toggle { display: flex; }
   .site-header.nav-open .nav-drawer { display: flex; }
+}
 
+@media (max-width: 720px) {
   .hero-card { padding: 24px 22px; border-radius: 24px; }
   .hero-card h2 { font-size: clamp(1.9rem, 8vw, 2.8rem); }
   .hero-meta { gap: 8px; }
