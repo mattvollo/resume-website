@@ -103,6 +103,7 @@
 
 html {
   scroll-behavior: smooth;
+  overscroll-behavior-y: none;
   background: var(--bg);
   scrollbar-width: thin;
   scrollbar-color: var(--scrollbar) transparent;
@@ -129,6 +130,7 @@ html.is-scrolling::-webkit-scrollbar-thumb {
 
 body {
   margin: 0;
+  overscroll-behavior-y: none;
   font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   /* Noise texture layer — subtle grain so glassmorphic blur has something to refract */
   background:
