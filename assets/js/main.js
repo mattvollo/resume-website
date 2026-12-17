@@ -139,20 +139,23 @@ function setupScrollSpy() {
   if (!sections.length) return;
 
   function getActiveId() {
-    const navH = document.querySelector(".header-inner")?.offsetHeight ?? 64;
-    /* +40px tolerance: anchor landings are computed with the pre-compact
-       nav height while the header shrinks on the way there, which otherwise
-       leaves the target section just shy of qualifying */
-    const sectionMargin = navH + 24 + 40;
+    /* Classic scroll-spy: active section is the last one whose top has crossed
+       a line just below the sticky header. Fixed 88px anchor offset matches
+       .card-anchor scroll-margin-top and stays consistent regardless of the
+       compact header animation state. At the absolute bottom of the page the
+       last section is forced active so Education still claims the pill when
+       the scroll clamp prevents it from reaching the line. */
+    const trigger = 90; // 88px line + 2px epsilon
     const maxScroll = document.body.scrollHeight - window.innerHeight;
 
     if (window.scrollY >= maxScroll - 1) return sections[sections.length - 1].id;
 
-    const reversed = [...sections].reverse();
-    const found = reversed.find(s =>
-      window.scrollY >= (s.getBoundingClientRect().top + window.scrollY) - sectionMargin
-    );
-    return found ? found.id : sections[0].id;
+    let current = sections[0].id;
+    for (const s of sections) {
+      if (s.getBoundingClientRect().top <= trigger) current = s.id;
+      else break;
+    }
+    return current;
   }
 
   function onScroll() { setActiveNavLink(getActiveId()); }

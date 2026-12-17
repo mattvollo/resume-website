@@ -514,7 +514,7 @@ html.is-scrolled .header-actions .menu-toggle { width: 30px; height: 30px; }
 .section { margin-top: 32px; padding-top: 8px; }
 
 .card-anchor {
-  scroll-margin-top: calc(var(--nav-height) + 24px);
+  scroll-margin-top: 88px;
 }
 
 .section-head {
@@ -827,6 +827,10 @@ html.is-scrolled .header-actions .menu-toggle { width: 30px; height: 30px; }
 
 @media (max-width: 380px) {
   .brand-name { font-size: 1.18rem; }
+}
+
+@media (min-height: 1012px) {
+  .page-shell { padding-bottom: calc(64px + (100vh - 1010px)); }
 }
 
 @media (prefers-reduced-motion: reduce) {
