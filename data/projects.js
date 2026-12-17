@@ -6,7 +6,6 @@ const projectsData = [
     notes: [
       "Per-tenant Argo CD AppProjects with destination and namespace scoping, with a tenant-facing viewer role limited to get and sync.",
       "Tenant onboarding runs through a Backstage scaffolder direct-push flow backed by control-plane root Applications, so new tenants enroll without manual Argo CD edits.",
-      "Phase 1 applied; Phase 2 cutover, which drops the default broad policy, is the planned end state.",
     ]
   },
   {
@@ -50,9 +49,9 @@ const projectsData = [
   {
     title: "Deployment hash verification",
     category: "Python / Kubernetes",
-    summary: "Added a postflight script into the deployment process to verify a container image hash after install.",
+    summary: "Added a postflight verification step to the deployment process so the cluster proves it is running exactly the artifact that CI built and pushed.",
     notes: [
-      "Helped confirm that deployed content matched the expected artifact in the cluster."
+      "Confirms the deployed container's image hash matches the expected artifact digest after install, catching silent drift between source and what actually runs in the cluster."
     ]
   },
   {

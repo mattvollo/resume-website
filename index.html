@@ -6,9 +6,19 @@
   <meta name="description" content="Matthew Vollo — DevSecOps engineer focused on secure cloud infrastructure, automation, and distributed systems." />
   <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f3ee" />
   <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#171310" />
+  <link rel="canonical" href="https://vollo.dev/" />
   <meta property="og:title" content="Matthew Vollo | DevSecOps Engineer" />
   <meta property="og:description" content="DevSecOps engineer with experience in AWS GovCloud, Terraform, Ansible, and secure ground systems." />
   <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://vollo.dev/" />
+  <meta property="og:image" content="https://vollo.dev/assets/img/og-card.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Matthew Vollo, DevSecOps Engineer" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Matthew Vollo | DevSecOps Engineer" />
+  <meta name="twitter:description" content="DevSecOps engineer focused on secure cloud infrastructure, automation, and distributed systems." />
+  <meta name="twitter:image" content="https://vollo.dev/assets/img/og-card.png" />
   <title>Matthew Vollo | DevSecOps Engineer</title>
   <script>
     /* Set theme before first paint to avoid a flash of the wrong theme */
@@ -27,60 +37,279 @@
   <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32x32.png" />
   <link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicon-16x16.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="assets/img/apple-touch-icon.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,400;0,14..32,500;0,14..32,600;0,14..32,700;0,14..32,800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/css/styles.css" />
-  <script defer src="data/site.js"></script>
-  <script defer src="data/education.js"></script>
-  <script defer src="data/experience.js"></script>
-  <script defer src="data/projects.js"></script>
-  <script defer src="data/skills.js"></script>
   <script defer src="assets/js/main.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#content">Skip to content</a>
   <div id="app">
-    <div id="header-slot"></div>
-    <div id="hero-slot"></div>
+    <header class="site-header" id="site-header">
+      <div class="header-inner">
+        <p class="brand-name">Matthew Vollo</p>
+        <nav class="nav" id="desktop-nav" aria-label="Primary">
+          <a href="#about">About</a>
+          <a href="#experience">Experience</a>
+          <a href="#projects">Projects</a>
+          <a href="#skills">Skills</a>
+          <a href="#education">Education</a>
+        </nav>
+        <div class="header-actions">
+          <button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="false" aria-label="Switch to dark mode" title="Switch to dark mode">
+            <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a7 7 0 1 0 10.5 10.5z"/></svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.4M12 19.6V22M2 12h2.4M19.6 12H22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7"/></svg>
+          </button>
+          <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="mobile-nav" aria-label="Toggle menu">
+            <svg class="icon-open"  viewBox="0 0 18 18" aria-hidden="true"><line x1="2" y1="4"  x2="16" y2="4" /><line x1="2" y1="9"  x2="16" y2="9" /><line x1="2" y1="14" x2="16" y2="14"/></svg>
+            <svg class="icon-close" viewBox="0 0 18 18" aria-hidden="true"><line x1="3" y1="3"  x2="15" y2="15"/><line x1="15" y1="3" x2="3"  y2="15"/></svg>
+          </button>
+        </div>
+      </div>
+      <nav class="nav-drawer" id="mobile-nav" aria-label="Mobile primary">
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#education">Education</a>
+      </nav>
+    </header>
+
+    <section class="hero-section" aria-label="Introduction">
+      <h1 class="display hero-name">Matthew Vollo</h1>
+      <p class="hero-role">DevSecOps Engineer</p>
+      <p class="hero-intro">Aerospace engineer working in DevSecOps. I build and integrate secure infrastructure for space and defense programs.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href="assets/Matthew-Vollo-Resume.pdf" download>
+          Download resume
+          <svg class="btn-icon" viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M8 2v9" stroke-linecap="round"/>
+            <path d="M4.5 8L8 11.5 11.5 8" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M3 13.5h10" stroke-linecap="round"/>
+          </svg>
+        </a>
+        <button type="button" class="btn btn-ghost" data-copy-email="matt@vollo.dev" aria-label="Copy email address" title="Click to copy">
+          matt@vollo.dev
+          <svg class="btn-icon" viewBox="0 0 16 16" aria-hidden="true">
+            <rect x="5" y="5" width="8" height="8" rx="1.5"/>
+            <path d="M3 11V3h8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+      <p class="hero-quiet">
+        <a class="quiet-link" href="https://cp.certmetrics.com/CompTIA/en/public/verify/credential/E54S9W85M2F4QVWC" target="_blank" rel="noopener noreferrer" aria-label="Verify CompTIA Security+ credential (opens in a new tab)">CompTIA Security+
+          <svg class="quiet-icon" viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M7 3H3.5A1.5 1.5 0 002 4.5v8A1.5 1.5 0 003.5 14h8A1.5 1.5 0 0013 12.5V9" stroke-linecap="round"/>
+            <path d="M9 2h5v5" stroke-linecap="round" stroke-linejoin="round"/>
+            <line x1="14" y1="2" x2="8" y2="8" stroke-linecap="round"/>
+          </svg>
+        </a>
+        <span class="quiet-sep">·</span>
+        <a class="quiet-link" href="https://github.com/mattvollo" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile (opens in a new tab)">GitHub
+          <svg class="quiet-icon" viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M7 3H3.5A1.5 1.5 0 002 4.5v8A1.5 1.5 0 003.5 14h8A1.5 1.5 0 0013 12.5V9" stroke-linecap="round"/>
+            <path d="M9 2h5v5" stroke-linecap="round" stroke-linejoin="round"/>
+            <line x1="14" y1="2" x2="8" y2="8" stroke-linecap="round"/>
+          </svg>
+        </a>
+        <span class="quiet-sep">·</span>
+        <a class="quiet-link" href="https://www.linkedin.com/in/mvollo" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile (opens in a new tab)">LinkedIn
+          <svg class="quiet-icon" viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M7 3H3.5A1.5 1.5 0 002 4.5v8A1.5 1.5 0 003.5 14h8A1.5 1.5 0 0013 12.5V9" stroke-linecap="round"/>
+            <path d="M9 2h5v5" stroke-linecap="round" stroke-linejoin="round"/>
+            <line x1="14" y1="2" x2="8" y2="8" stroke-linecap="round"/>
+          </svg>
+        </a>
+        <span class="quiet-sep">·</span>
+        <span class="quiet-text">TS/SCI &nbsp;·&nbsp; Denver, CO</span>
+      </p>
+    </section>
+    <div id="copy-toast" class="copy-toast" role="status" aria-live="polite">Email copied!</div>
+
     <main id="content" class="page-shell">
-      <section id="about" class="section card-anchor">
-        <div class="section-heading">
-          <p class="eyebrow">Overview</p>
-          <h2>Focused on secure, reliable infrastructure</h2>
+      <section id="about" class="section card-anchor" aria-labelledby="about-h">
+        <div class="section-head">
+          <p class="kicker"><span>01</span>Overview</p>
+          <h2 id="about-h">Focused on secure, reliable infrastructure</h2>
         </div>
-        <div class="section-body"><p id="about-text"></p></div>
+        <div class="section-body">
+          <p>My background is in aerospace but I have always been drawn to the integration layer, the part where systems have to talk to each other and someone has to understand all of it. I gravitate toward hard problems and the kind of work where you spend weeks heads-down and come out the other side with something that actually runs. I care about building things that hold up, not just things that ship.</p>
+        </div>
       </section>
-      <section id="experience" class="section card-anchor">
-        <div class="section-heading">
-          <p class="eyebrow">Experience</p>
-          <h2>Engineering work</h2>
+
+      <section id="experience" class="section card-anchor" aria-labelledby="exp-h">
+        <div class="section-head">
+          <p class="kicker"><span>02</span>Experience</p>
+          <h2 id="exp-h">Engineering work</h2>
         </div>
-        <div id="experience-list" class="stack"></div>
+        <div class="timeline">
+          <article class="timeline-item">
+            <div class="timeline-meta">
+              <span class="t-dates">December 2024 – Present</span>
+              <span class="t-loc">Denver, CO</span>
+            </div>
+            <div class="timeline-body">
+              <h3>DevSecOps Engineer <span class="t-company">· iCR</span></h3>
+              <ul>
+                <li>Designed and delivered a multi-tenant Argo CD control plane for our Kubernetes-as-a-Service platform: per-tenant AppProjects with destination and namespace scoping, a tenant-facing get + sync viewer role, and onboarding through a Backstage scaffolder direct-push flow backed by control-plane root Applications.</li>
+                <li>Migrated production EKS worker capacity from Cluster Autoscaler and fixed m6i.xlarge node groups to Karpenter (c6i/m6i/r6i across 4/8/16 vCPU tiers) in isolated VPC mode, after fixing scale-from-zero for empty node groups and an autoscaler eviction RBAC gap.</li>
+                <li>Migrated NGINX from individually managed EC2 instances to a Kubernetes deployment, consolidating configuration into a single GitLab source of truth and making changes globally atomic.</li>
+                <li>Replaced manual mTLS certificate management for 400+ users with Authentik-based SSO, eliminating an operational bottleneck and aligning authentication with modern identity standards.</li>
+                <li>Built a Python FastAPI backend secured with OAuth2 via Authentik, automating user lifecycle management and two-way active/inactive synchronization across Authentik, RocketChat, and GitLab.</li>
+                <li>Operate and maintain 60+ EC2 instances across multiple EKS, RDS, and MSK clusters using Terraform and Ansible in AWS GovCloud IL4, supporting a secure ground battle management system.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="timeline-item">
+            <div class="timeline-meta">
+              <span class="t-dates">January 2023 – December 2024</span>
+              <span class="t-loc">Denver, CO</span>
+            </div>
+            <div class="timeline-body">
+              <h3>Software Engineer <span class="t-company">· Lockheed Martin</span></h3>
+              <ul>
+                <li>Integrated, tested, and deployed software and hardware products for a large space ground system.</li>
+                <li>Resolved issues in Docker files, Ansible code, Helm charts, templates, and containerized Java applications.</li>
+                <li>Supported the transition of a legacy program toward a DevSecOps model.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="timeline-item">
+            <div class="timeline-meta">
+              <span class="t-dates">January 2022 – January 2023</span>
+              <span class="t-loc">Denver, CO</span>
+            </div>
+            <div class="timeline-body">
+              <h3>Satellite System Engineer Associate <span class="t-company">· Lockheed Martin</span></h3>
+              <ul>
+                <li>Supported mission requirements across stakeholder and customer interfaces for an active satellite program.</li>
+                <li>Built automation tooling that reduced manual operational effort and improved process consistency across the team.</li>
+              </ul>
+            </div>
+          </article>
+        </div>
       </section>
-      <section id="projects" class="section card-anchor">
-        <div class="section-heading">
-          <p class="eyebrow">Projects</p>
-          <h2>Selected work</h2>
+
+      <section id="projects" class="section card-anchor" aria-labelledby="proj-h">
+        <div class="section-head">
+          <p class="kicker"><span>03</span>Selected work</p>
+          <h2 id="proj-h">Selected work</h2>
         </div>
-        <div id="projects-grid" class="grid cards-grid"></div>
+
+        <article class="card project-lead">
+          <p class="meta">Argo CD / Kubernetes / Backstage</p>
+          <h3>Multi-tenant Argo CD platform</h3>
+          <p>Designed and delivered a GitOps control plane for a multi-tenant Kubernetes-as-a-Service platform, replacing ad-hoc cluster-admin access with scoped, self-service tenant onboarding.</p>
+          <ul>
+            <li>Per-tenant Argo CD AppProjects with destination and namespace scoping, with a tenant-facing viewer role limited to get and sync.</li>
+            <li>Tenant onboarding runs through a Backstage scaffolder direct-push flow backed by control-plane root Applications, so new tenants enroll without manual Argo CD edits.</li>
+          </ul>
+        </article>
+
+        <div class="grid cards-grid">
+          <article class="card">
+            <p class="meta">Karpenter / EKS / Terraform</p>
+            <h3>Karpenter migration for production EKS</h3>
+            <p>Migrated production EKS worker capacity from Cluster Autoscaler and fixed m6i.xlarge node groups to Karpenter with right-sized mixed-instance pools.</p>
+            <ul>
+              <li>c6i, m6i, and r6i pools across 4, 8, and 16 vCPU tiers in isolated VPC mode with an SQS endpoint for interruption handling.</li>
+              <li>Fixed scale-from-zero for empty node groups (ASG node-template resource tag) and an autoscaler eviction RBAC gap that blocked scale-down.</li>
+            </ul>
+          </article>
+          <article class="card">
+            <p class="meta">Go / Open Source</p>
+            <h3>Terraform Provider Helm v4</h3>
+            <p>Took over the upstream hashicorp/terraform-provider-helm migration to the Helm v4 SDK, with prerequisite fixes landed ahead of the main change.</p>
+            <ul>
+              <li>Draft PR #1889 migrates the provider to the Helm v4 SDK; prerequisite PRs #1887 and #1888 fix unknown-value detection and deferred cluster validation.</li>
+              <li>Public review surface on one of the most-used Terraform providers.</li>
+            </ul>
+            <a class="project-link" href="https://github.com/hashicorp/terraform-provider-helm/pull/1889" target="_blank" rel="noopener noreferrer">PR #1889
+              <svg class="project-link-icon" viewBox="0 0 16 16" aria-hidden="true">
+                <path d="M6.5 3H4a1.5 1.5 0 0 0-1.5 1.5v8A1.5 1.5 0 0 0 4 14h8a1.5 1.5 0 0 0 1.5-1.5V9.5" stroke-linecap="round"/>
+                <path d="M9.5 2h4.5v4.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <line x1="14" y1="2" x2="7.5" y2="8.5" stroke-linecap="round"/>
+              </svg>
+            </a>
+          </article>
+          <article class="card">
+            <p class="meta">Python / FastAPI / Authentik / OAuth2</p>
+            <h3>User Management System (UMS)</h3>
+            <p>REST API backend for automated user lifecycle management across a ground system's internal platform, secured with OAuth2 Authorization Code flow backed by Authentik SSO.</p>
+            <ul>
+              <li>Syncs UMS data to Authentik and performs two-way active/inactive synchronization to RocketChat and GitLab with configurable dry-run mode before applying changes.</li>
+              <li>Exposes an inactivity control API that identifies users inactive for 30 or more days, including users who have never logged in, and allows targeted deactivation.</li>
+              <li>Generates async 90-day CSV reports of Authentik login history and per-application usage, returned via a task ID polling pattern.</li>
+            </ul>
+          </article>
+        </div>
+
+        <ul class="more-builds">
+          <li><strong>Python planning GUI</strong> — imported planning objects to test products supporting new program capability initialization; improved validation workflow before operational integration.</li>
+          <li><strong>Deployment hash verification</strong> — postflight check wired into the deployment process that confirms the running container matches the exact artifact digest built and pushed in CI, catching silent drift between source and what actually runs in the cluster.</li>
+          <li><strong>Podman microservice simulator</strong> — containerized stand-in for an OPS-only external customer to make integration testing more realistic.</li>
+        </ul>
       </section>
-      <section id="skills" class="section card-anchor">
-        <div class="section-heading">
-          <p class="eyebrow">Skills</p>
-          <h2>Tools and strengths</h2>
+
+      <section id="skills" class="section card-anchor" aria-labelledby="skills-h">
+        <div class="section-head">
+          <p class="kicker"><span>04</span>Skills</p>
+          <h2 id="skills-h">Tools and strengths</h2>
         </div>
-        <div id="skills-grid" class="grid skills-grid"></div>
+        <div class="grid skills-grid">
+          <article class="card skill-card">
+            <strong>Cloud and infrastructure</strong>
+            <div class="skill-pills">
+              <span class="skill-pill">AWS GovCloud IL4</span><span class="skill-pill">EKS</span><span class="skill-pill">EC2</span><span class="skill-pill">RDS</span><span class="skill-pill">MSK</span><span class="skill-pill">Terraform</span><span class="skill-pill">Terragrunt</span><span class="skill-pill">Ansible</span><span class="skill-pill">GitLab</span><span class="skill-pill">Argo CD</span><span class="skill-pill">Karpenter</span><span class="skill-pill">Backstage</span><span class="skill-pill">External Secrets Operator</span><span class="skill-pill">CloudWatch</span><span class="skill-pill">Grafana Cloud</span>
+            </div>
+          </article>
+          <article class="card skill-card">
+            <strong>Containers and systems</strong>
+            <div class="skill-pills">
+              <span class="skill-pill">Docker</span><span class="skill-pill">Kubernetes</span><span class="skill-pill">Helm</span><span class="skill-pill">Podman</span><span class="skill-pill">NGINX</span><span class="skill-pill">Red Hat Enterprise Linux</span>
+            </div>
+          </article>
+          <article class="card skill-card">
+            <strong>Languages and tooling</strong>
+            <div class="skill-pills">
+              <span class="skill-pill">Python 3</span><span class="skill-pill">FastAPI</span><span class="skill-pill">Java</span><span class="skill-pill">C</span><span class="skill-pill">C++</span><span class="skill-pill">Perl</span><span class="skill-pill">JavaScript</span><span class="skill-pill">HTML5</span><span class="skill-pill">CSS</span>
+            </div>
+          </article>
+          <article class="card skill-card">
+            <strong>Security and identity</strong>
+            <div class="skill-pills">
+              <span class="skill-pill">Authentik SSO</span><span class="skill-pill">OAuth2</span><span class="skill-pill">mTLS</span><span class="skill-pill">ValidatingAdmissionPolicy (CEL)</span><span class="skill-pill">NetworkPolicy (VPC CNI)</span><span class="skill-pill">SSE-KMS</span><span class="skill-pill">CompTIA Security+</span>
+            </div>
+          </article>
+        </div>
       </section>
-      <section id="education" class="section card-anchor">
-        <div class="section-heading">
-          <p class="eyebrow">Education</p>
-          <h2>Academic background</h2>
+
+      <section id="education" class="section card-anchor" aria-labelledby="edu-h">
+        <div class="section-head">
+          <p class="kicker"><span>05</span>Education</p>
+          <h2 id="edu-h">Academic background</h2>
         </div>
-        <div id="education-list" class="stack"></div>
+        <div class="edu-row">
+          <div class="edu-main">
+            <h3>B.S. in Aero &amp; Astro Engineering</h3>
+            <p class="meta">Purdue University · West Lafayette, IN · GPA 3.4 / 4.0</p>
+          </div>
+          <p class="edu-dates">December 2021</p>
+        </div>
       </section>
     </main>
-    <div id="footer-slot"></div>
+
+    <footer class="site-footer">
+      <div class="footer-card">
+        <span>"Science and hard work can lick what appear to be insurmountable difficulties." - William Boeing</span>
+        <span class="footer-links">
+          <a href="https://github.com/mattvollo" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://www.linkedin.com/in/mvollo" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="mailto:matt@vollo.dev">matt@vollo.dev</a>
+        </span>
+      </div>
+      <p class="footer-copy">© 2026 Matthew Vollo. All rights reserved.</p>
+    </footer>
   </div>
 </body>
 </html>
