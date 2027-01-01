@@ -166,8 +166,16 @@ function setupScrollSpy() {
   onScroll();
 }
 
+/* ─── Copyright year ─────────────────────────────────────────────────────── */
+function setupCopyrightYear() {
+  const year = document.getElementById("copyright-year");
+  if (!year) return;
+  year.textContent = new Date().getFullYear();
+}
+
 /* ─── Init ───────────────────────────────────────────────────────────────── */
 document.addEventListener("DOMContentLoaded", () => {
+  setupCopyrightYear();
   updateNavHeight();
   setupMobileMenu();
   setupScrollSpy();

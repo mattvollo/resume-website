@@ -4,11 +4,11 @@ Personal resume site. Built with vanilla HTML, CSS, and JavaScript
 
 ## Structure
 
-- `index.html` - the page. Content is static HTML; `assets/js/main.js` only wires interactions (theme toggle, mobile drawer, scroll spy, copy-email, scrollbar fade)
+- `index.html` - the page. Content is static HTML. `assets/js/main.js` wires interactions and dynamic behavior (theme toggle, mobile drawer, scroll spy, copy-email, scrollbar fade, copyright year)
 - `resume.html` - print-ready resume document (rendered from the `data/` files)
 - `assets/css/styles.css` - all styling
 - `assets/css/resume.css` - resume document styling (letter size)
-- `assets/js/main.js` - interaction logic only
+- `assets/js/main.js` - site interactions and dynamic copyright year
 - `assets/js/resume.js` - resume document rendering
 - `assets/Matthew-Vollo-Resume.pdf` - downloadable resume PDF (generated, committed)
 - `data/site.js` - site copy and top-level metadata (used by resume.html)
